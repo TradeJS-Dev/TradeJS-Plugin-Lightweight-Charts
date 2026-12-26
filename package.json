@@ -1,0 +1,97 @@
+{
+  "name": "@tradejs/plugin-lightweight-charts",
+  "version": "0.1.0",
+  "description": "Replay TradeJS fills on a separate Lightweight Charts candlestick chart, including partial exits on the same candle.",
+  "type": "module",
+  "packageManager": "yarn@4.13.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "keywords": [
+    "tradejs",
+    "lightweight-charts",
+    "typescript",
+    "market-data"
+  ],
+  "homepage": "https://tradejs.dev/marketplace/lightweight-charts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TradeJS-Dev/TradeJS-Plugin-Lightweight-Charts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TradeJS-Dev/TradeJS-Plugin-Lightweight-Charts/issues"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.ru.md",
+    "NOTICE",
+    "LICENSE.tradingview"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "lightweight-charts": "5.4.0"
+  },
+  "peerDependencies": {
+    "@tradejs/types": "^3.1.30"
+  },
+  "devDependencies": {
+    "@tradejs/types": "^3.1.30",
+    "@types/node": "^24",
+    "esbuild": "^0.27.0",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --target node24 --dts --clean && esbuild src/browser.ts --bundle --platform=browser --target=es2022 --minify --outfile=dist/browser.js && esbuild src/cli.ts --platform=node --format=esm --outfile=dist/cli.js && node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "yarn build",
+    "prettify": "prettier --write .",
+    "format:check": "prettier --check .",
+    "checks": "yarn format:check && yarn typecheck && yarn build && yarn test"
+  },
+  "license": "MIT",
+  "author": "aleksnick (https://github.com/aleksnick)",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "prettier": {
+    "singleQuote": true
+  },
+  "bin": {
+    "tradejs-replay-chart": "./dist/cli.js"
+  },
+  "tradejsMarketplace": {
+    "name": "Lightweight Charts",
+    "kind": "viewer",
+    "summary": {
+      "en": "Replay TradeJS fills on a separate Lightweight Charts candlestick chart, including partial exits on the same candle.",
+      "ru": "Показывает сделки TradeJS на отдельном графике Lightweight Charts, включая частичные выходы на одной свече."
+    },
+    "detail": {
+      "en": "Generate a local HTML file with TradingView Lightweight Charts™. Switch between individual fills and one marker per candle. Keyboard navigation preserves the original millisecond timestamps, including multiple exits on one bar.",
+      "ru": "Создайте локальный HTML-файл с TradingView Lightweight Charts™. Переключайтесь между отдельными исполнениями и одной меткой на свечу. При переходе между сделками с клавиатуры сохраняется исходное время с точностью до миллисекунд."
+    },
+    "instructions": {
+      "en": "Save the Trading Signals report as trading-signals.json. Open the generated replay.html in your browser. Use the arrow keys to inspect fills and the mouse wheel to zoom.",
+      "ru": "Сохраните отчёт Trading Signals под именем trading-signals.json. Откройте полученный replay.html в браузере. Стрелки переключают исполнения, колесо мыши меняет масштаб."
+    },
+    "example": "curl -fLSs https://tradejs.dev/marketplace/reports/trading-signals.json -o trading-signals.json\nnpx tradejs-replay-chart trading-signals.json replay.html",
+    "limit": {
+      "en": "This standalone viewer accepts a TradeJS Marketplace report or a single-symbol JSON file with interval in minutes, candles and orders. Keep the report private if it contains personal trades. TradingView Lightweight Charts™ © 2025 TradingView, Inc.",
+      "ru": "Отдельный просмотрщик принимает отчёт TradeJS Marketplace или JSON для одного инструмента с полями interval в минутах, candles и orders. Храните отчёты с личными сделками локально. TradingView Lightweight Charts™ © 2025 TradingView, Inc."
+    }
+  }
+}
