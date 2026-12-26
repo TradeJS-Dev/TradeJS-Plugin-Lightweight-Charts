@@ -1,6 +1,6 @@
 {
   "name": "@tradejs/plugin-lightweight-charts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Replay TradeJS fills on a separate Lightweight Charts candlestick chart, including partial exits on the same candle.",
   "type": "module",
   "packageManager": "yarn@4.13.0",
