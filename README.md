@@ -4,6 +4,10 @@
 
 Replay TradeJS fills on a separate Lightweight Charts candlestick chart, including partial exits on the same candle. Generate a local HTML file with TradingView Lightweight Charts™. Switch between individual fills and one marker per candle. Keyboard navigation preserves the original millisecond timestamps, including multiple exits on one bar.
 
+> **[Trading risks](https://docs.tradejs.dev/introduction/trading-risks)**
+>
+> Charts illustrate the supplied data. Backtest trades are simulated and do not guarantee future returns. Charts do not constitute investment advice.
+
 ## Installation
 
 Node.js 24 · TradeJS 3.1.30
